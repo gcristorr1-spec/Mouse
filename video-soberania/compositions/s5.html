@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVerso"; src: url("assets/fonts/LiberationSerif-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoB"; src: url("assets/fonts/LiberationSerif-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoI"; src: url("assets/fonts/LiberationSerif-Italic.ttf") format("truetype"); }
+
+    #root { position: absolute; inset: 0; background: #060302; overflow: hidden; }
+    .cam { position: absolute; inset: -60px; }
+    .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .trama { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.13; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, rgba(3,1,0,0.52) 72%, rgba(0,0,0,0.94) 100%); }
+    .pulse { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,176,84,0.16) 0%, rgba(255,150,60,0) 62%); opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,2,0,0.40) 0%, rgba(4,2,0,0) 26%, rgba(4,2,0,0) 60%, rgba(4,2,0,0.85) 100%); }
+    .mask { overflow: hidden; display: block; }
+    .maskin { display: block; will-change: transform; }
+    .kw { color: #ffd97a; display: inline-block; will-change: transform; }
+
+    .card { position: absolute; z-index: 22; left: 90px; right: 90px; top: 480px; background: rgba(8,5,2,0.88); border: 2px solid rgba(217,164,65,0.6); border-radius: 16px; padding: 52px 44px 46px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.85); will-change: transform, filter; }
+    .cline { font-family: "Anton", sans-serif; font-size: 63px; letter-spacing: 2px; color: #f7ecd7; line-height: 1.28; text-shadow: 0 4px 26px rgba(0,0,0,0.9); }
+    .wmask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    .wmask .maskin { display: inline-block; }
+    .sello { position: absolute; z-index: 26; left: 0; right: 0; top: 1050px; display: flex; justify-content: center; }
+    .sello-in { border: 6px solid #c22f24; color: #e0483a; font-family: "Anton", sans-serif; font-size: 66px; letter-spacing: 4px; padding: 22px 42px 16px; border-radius: 10px; background: rgba(20,4,2,0.55); text-shadow: 0 4px 30px rgba(0,0,0,0.9); box-shadow: 0 24px 60px rgba(0,0,0,0.8), inset 0 0 40px rgba(194,47,36,0.25); will-change: transform; }
+    .firma { position: absolute; z-index: 25; left: 60px; right: 60px; top: 1420px; text-align: center; font-family: "Anton", sans-serif; font-size: 31px; letter-spacing: 6px; color: rgba(240,230,210,0.92); line-height: 1.5; text-shadow: 0 4px 20px rgba(0,0,0,0.95); }
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="e-cam" class="cam">
+      <div id="e-bg" class="clip" data-start="0" data-duration="6.6" data-track-index="0"><img class="bgimg" id="e-bg-img" src="assets/img/bg_cielo.png" alt=""/></div>
+      <div id="e-fg" class="clip" data-start="0" data-duration="6.6" data-track-index="1"><img class="fgimg" id="e-fg-img" src="assets/img/fg_nubes.png" alt=""/></div>
+    </div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="2"><img class="trama" src="assets/halftone_lines.png" alt=""/></div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="3"><div class="pulse" id="e-pulse"></div></div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="4"><div class="vig"></div></div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="5"><div class="scrim"></div></div>
+    <div id="e-card" class="clip card" data-start="0.25" data-duration="6.35" data-track-index="20">
+      <div class="cline"><span class="mask wmask"><span class="maskin" id="e-w0">SI</span></span> <span class="mask wmask"><span class="maskin" id="e-w1">QUIERES</span></span> <span class="mask wmask"><span class="maskin" id="e-w2">MÁS,</span></span></div>
+      <div class="cline"><span class="mask wmask"><span class="maskin" id="e-w3">COMPARTE</span></span> <span class="mask wmask"><span class="maskin" id="e-w4">Y</span></span> <span class="mask wmask"><span class="maskin" id="e-w5">SIGUE</span></span></div>
+      <div class="cline"><span class="mask wmask"><span class="maskin" id="e-w6">ESTA</span></span> <span class="mask wmask"><span class="maskin" id="e-w7">CUENTA</span></span> <span class="mask wmask"><span class="maskin" id="e-w8">PARA</span></span> <span class="mask wmask"><span class="maskin" id="e-w9">MÁS</span></span></div>
+    </div>
+    <div id="e-sello" class="clip sello" data-start="4.7" data-duration="1.9" data-track-index="26">
+      <div class="sello-in" id="e-sello-in">¡ÉL REINA!</div>
+    </div>
+    <div id="e-firma" class="clip firma" data-start="4.85" data-duration="1.75" data-track-index="25">
+      <span class="mask"><span class="maskin" id="e-firma-in">MINISTERIO TIEMPO DE AVIVAMIENTO</span></span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#e-cam", { scale: 1.05 }, { scale: 1.12, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#e-bg-img", { y: 0 }, { y: -10, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#e-fg-img", { y: 5 }, { y: -17, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#e-pulse", { opacity: 0.2 }, { opacity: 0.55, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+    // la tarjeta LLEGA EN MOVIMIENTO (whip power3.out) traída por el corte, no por fundido
+    tl.fromTo("#e-card", { x: -170, opacity: 0.25, filter: "blur(10px)" }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.25);
+    tl.to("#e-card", { filter: "blur(0px)", duration: 0.233, ease: "power1.out" }, 0.25);
+    tl.fromTo("#e-w0", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 0.55);
+    tl.fromTo("#e-w1", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 0.82);
+    tl.fromTo("#e-w2", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 1.08);
+    tl.fromTo("#e-w3", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 1.35);
+    tl.fromTo("#e-w4", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 1.62);
+    tl.fromTo("#e-w5", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 1.95);
+    tl.fromTo("#e-w6", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 2.28);
+    tl.fromTo("#e-w7", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 2.62);
+    tl.fromTo("#e-w8", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 2.95);
+    tl.fromTo("#e-w9", { yPercent: 112 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 3.28);
+
+    // sello: estampa snapSettle SIN resorte (el único resorte ya se gastó en el héroe)
+    tl.fromTo("#e-sello-in", { scale: 1.7, rotation: -20, opacity: 0 }, { scale: 1, rotation: -7, opacity: 1, duration: 0.4, ease: "expo.out" }, 4.75);
+    // firma: sube softLand desde 0,05 H; se asienta a los 5,3 s -> sostenimiento final 1,3 s (G3)
+    tl.fromTo("#e-firma-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 4.9);
+
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

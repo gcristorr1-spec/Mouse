@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #060302; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .vig-global { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(2,1,0,0.34) 82%, rgba(0,0,0,0.62) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.2" data-width="1080" data-height="1920">
+      <div id="s4" class="clip" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="0.0" data-duration="6.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s5" class="clip" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="6.6" data-duration="6.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="vig-global" class="clip" data-start="0" data-duration="13.2" data-track-index="50" data-track-kind="graphics"><div class="vig-global"></div></div>
+      <audio id="voz-n4" class="clip" data-start="0.35" data-duration="5.88" data-track-index="14" data-volume="1" src="assets/voz/n4.mp3"></audio>
+      <audio id="voz-n5" class="clip" data-start="7.2" data-duration="3.96" data-track-index="15" data-volume="1" src="assets/voz/n5.mp3"></audio>
+      <audio id="sfx-w3" class="clip" data-start="0.0" data-duration="2.9" data-track-index="32" data-volume="0.22" src="assets/sfx/whoosh.mp3"></audio>
+      <audio id="sfx-imp" class="clip" data-start="11.35" data-duration="1.5" data-track-index="38" data-volume="0.5" src="assets/sfx/impact.mp3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVerso"; src: url("assets/fonts/LiberationSerif-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoB"; src: url("assets/fonts/LiberationSerif-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoI"; src: url("assets/fonts/LiberationSerif-Italic.ttf") format("truetype"); }
+
+    #root { position: absolute; inset: 0; background: #060302; overflow: hidden; }
+    .cam { position: absolute; inset: -60px; }
+    .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .trama { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.13; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, rgba(3,1,0,0.52) 72%, rgba(0,0,0,0.94) 100%); }
+    .pulse { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,176,84,0.16) 0%, rgba(255,150,60,0) 62%); opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,2,0,0.40) 0%, rgba(4,2,0,0) 26%, rgba(4,2,0,0) 60%, rgba(4,2,0,0.85) 100%); }
+    .mask { overflow: hidden; display: block; }
+    .maskin { display: block; will-change: transform; }
+    .kw { color: #ffd97a; display: inline-block; will-change: transform; }
+
+    .setup { position: absolute; z-index: 24; left: 90px; right: 90px; top: 400px; text-align: center; }
+    .setup span { font-family: "Anton", sans-serif; font-size: 47px; letter-spacing: 4px; color: #f2e7cb; text-shadow: 0 4px 26px rgba(0,0,0,0.95); }
+    .hero { position: absolute; z-index: 25; left: 0; right: 0; top: 700px; text-align: center; }
+    .hero-in { font-family: "Anton", sans-serif; font-size: 186px; letter-spacing: -2px; color: #f7ecd7; line-height: 1.0; text-shadow: 0 0 80px rgba(255,170,70,0.55), 0 10px 54px rgba(0,0,0,0.95); will-change: transform, filter; }
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="b-cam" class="cam">
+      <div id="b-bg" class="clip" data-start="0" data-duration="4.5" data-track-index="0"><img class="bgimg" id="b-bg-img" src="assets/img/bg_trono.png" alt=""/></div>
+      <div id="b-fg" class="clip" data-start="0" data-duration="4.5" data-track-index="1"><img class="fgimg" id="b-fg-img" src="assets/img/fg_nubes.png" alt=""/></div>
+    </div>
+    <div class="clip" data-start="0" data-duration="4.5" data-track-index="2"><img class="trama" src="assets/halftone_lines.png" alt=""/></div>
+    <div class="clip" data-start="0" data-duration="4.5" data-track-index="3"><div class="pulse" id="b-pulse"></div></div>
+    <div class="clip" data-start="0" data-duration="4.5" data-track-index="4"><div class="vig"></div></div>
+    <div class="clip" data-start="0" data-duration="4.5" data-track-index="5"><div class="scrim"></div></div>
+    <div id="b-setup" class="clip setup" data-start="0" data-duration="4.5" data-track-index="14">
+      <span class="mask"><span class="maskin" id="b-setup-in">LA BIBLIA LO RESUME EN UNA PALABRA:</span></span>
+    </div>
+    <div id="b-hero" class="clip hero" data-start="0" data-duration="4.5" data-track-index="15">
+      <div class="hero-in" id="b-hero-in">SOBERANÍA</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // cámara: hereda el vector (entra a mitad de empuje), cola softLand y empuje lento
+    tl.fromTo("#b-cam", { scale: 1.20 }, { scale: 1.13, duration: 0.6, ease: "power3.out" }, 0);
+    tl.to("#b-cam", { scale: 1.17, duration: 3.9, ease: "none" }, 0.6);
+    tl.fromTo("#b-bg-img", { y: -4 }, { y: -14, duration: 4.5, ease: "none" }, 0);
+    tl.fromTo("#b-fg-img", { y: 4 }, { y: -20, duration: 4.5, ease: "none" }, 0);
+    tl.fromTo("#b-pulse", { opacity: 0.2 }, { opacity: 0.6, duration: 2.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    // línea de planteamiento: sube softLand desde 0,05 H + blur 5 px + opacidad ayudante 5 f
+    tl.fromTo("#b-setup-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.fromTo("#b-setup-in", { filter: "blur(5px)" }, { filter: "blur(0px)", duration: 0.233, ease: "power1.out" }, 0.15);
+    // HÉROE: llega desde sobreescala 3,2x con snapSettle (24 f); el blur se aclara en 7 f
+    tl.fromTo("#b-hero-in", { scale: 3.2, opacity: 0.25, filter: "blur(14px)" },
+      { scale: 1.05, opacity: 1, duration: 0.8, ease: "expo.out" }, 2.95);
+    tl.to("#b-hero-in", { filter: "blur(0px)", duration: 0.233, ease: "power1.out" }, 2.95);
+    // EL ÚNICO RESORTE DEL VIDEO: popOver +5% al asentarse la palabra héroe
+    tl.to("#b-hero-in", { scale: 1.10, duration: 0.4, ease: "power2.out" }, 3.75);
+    tl.to("#b-hero-in", { scale: 1.05, duration: 0.5, ease: "power1.out" }, 4.15);
+    // la línea de planteamiento sale accelExit; el héroe se corta EN MOVIMIENTO (retorno del resorte)
+    tl.to("#b-setup", { y: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 3.95);
+
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

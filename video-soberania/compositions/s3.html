@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVerso"; src: url("assets/fonts/LiberationSerif-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoB"; src: url("assets/fonts/LiberationSerif-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoI"; src: url("assets/fonts/LiberationSerif-Italic.ttf") format("truetype"); }
+
+    #root { position: absolute; inset: 0; background: #060302; overflow: hidden; }
+    .cam { position: absolute; inset: -60px; }
+    .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .trama { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.13; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, rgba(3,1,0,0.52) 72%, rgba(0,0,0,0.94) 100%); }
+    .pulse { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,176,84,0.16) 0%, rgba(255,150,60,0) 62%); opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,2,0,0.40) 0%, rgba(4,2,0,0) 26%, rgba(4,2,0,0) 60%, rgba(4,2,0,0.85) 100%); }
+    .mask { overflow: hidden; display: block; }
+    .maskin { display: block; will-change: transform; }
+    .kw { color: #ffd97a; display: inline-block; will-change: transform; }
+
+    .kicker { position: absolute; z-index: 24; left: 90px; right: 90px; top: 470px; text-align: center; }
+    .kicker span { font-family: "Anton", sans-serif; font-size: 54px; letter-spacing: 6px; color: #ffd97a; text-shadow: 0 4px 26px rgba(0,0,0,0.95); }
+    .kline { position: absolute; z-index: 25; left: 90px; right: 90px; top: 800px; text-align: center; font-family: "Anton", sans-serif; font-size: 116px; letter-spacing: 1px; color: #f7ecd7; line-height: 1.1; text-shadow: 0 0 60px rgba(255,150,60,0.4), 0 8px 44px rgba(0,0,0,0.95); }
+    .kline.big { font-size: 140px; top: 770px; }
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="c-cam" class="cam">
+      <div id="c-bg1" class="clip" data-start="0.0" data-duration="2.3" data-track-index="0"><img class="bgimg" id="c-bg1-img" src="assets/img/bg_cielo.png" alt=""/></div>
+      <div id="c-bg2" class="clip" data-start="2.3" data-duration="1.6" data-track-index="0"><img class="bgimg" id="c-bg2-img" src="assets/img/bg_naciones.png" alt=""/></div>
+      <div id="c-bg3" class="clip" data-start="3.9" data-duration="1.6" data-track-index="0"><img class="bgimg" id="c-bg3-img" src="assets/img/bg_tormenta.png" alt=""/></div>
+      <div id="c-bg4" class="clip" data-start="5.5" data-duration="2.2" data-track-index="0"><img class="bgimg" id="c-bg4-img" src="assets/img/bg_vida.png" alt=""/></div>
+      <div id="c-rain" class="clip" data-start="3.9" data-duration="1.6" data-track-index="1"><img class="fgimg" id="c-rain-img" src="assets/img/fg_lluvia.png" alt=""/></div>
+    </div>
+    <div class="clip" data-start="0" data-duration="7.7" data-track-index="2"><img class="trama" src="assets/halftone_lines.png" alt=""/></div>
+    <div class="clip" data-start="0" data-duration="7.7" data-track-index="3"><div class="pulse" id="c-pulse"></div></div>
+    <div class="clip" data-start="0" data-duration="7.7" data-track-index="4"><div class="vig"></div></div>
+    <div class="clip" data-start="0" data-duration="7.7" data-track-index="5"><div class="scrim"></div></div>
+    <div id="c-kick" class="clip kicker" data-start="0" data-duration="2.3" data-track-index="14">
+      <span class="mask"><span class="maskin" id="c-kick-in">ÉL REINA</span></span>
+    </div>
+    <div id="c-l1" class="clip kline " data-start="0.0" data-duration="2.3" data-track-index="15">
+      <span class="mask"><span class="maskin" id="c-l1-in">SOBRE LOS <span class="kw" id="c-kw1">CIELOS</span></span></span>
+    </div>
+    <div id="c-l2" class="clip kline " data-start="2.3" data-duration="1.6" data-track-index="15">
+      <span class="mask"><span class="maskin" id="c-l2-in">SOBRE LAS <span class="kw" id="c-kw2">NACIONES</span></span></span>
+    </div>
+    <div id="c-l3" class="clip kline " data-start="3.9" data-duration="1.6" data-track-index="15">
+      <span class="mask"><span class="maskin" id="c-l3-in">SOBRE LAS <span class="kw" id="c-kw3">TORMENTAS</span></span></span>
+    </div>
+    <div id="c-l4" class="clip kline big" data-start="5.5" data-duration="2.2" data-track-index="15">
+      <span class="mask"><span class="maskin" id="c-l4-in">SOBRE <span class="kw" id="c-kw4">TU&nbsp;VIDA</span></span></span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // cámara: golpe de 1 f + cola softLand en CADA cambio de fondo (interrupción de patrón)
+    tl.fromTo("#c-cam", { scale: 1.10 }, { scale: 1.13, duration: 2.3, ease: "none" }, 0);
+    tl.set("#c-cam", { scale: 1.20 }, 2.3);
+    tl.to("#c-cam", { scale: 1.16, duration: 0.45, ease: "power3.out" }, 2.31);
+    tl.to("#c-cam", { scale: 1.19, duration: 1.14, ease: "none" }, 2.76);
+    tl.set("#c-cam", { scale: 1.26 }, 3.9);
+    tl.to("#c-cam", { scale: 1.21, duration: 0.45, ease: "power3.out" }, 3.91);
+    tl.to("#c-cam", { scale: 1.24, duration: 1.14, ease: "none" }, 4.36);
+    tl.set("#c-cam", { scale: 1.31 }, 5.5);
+    tl.to("#c-cam", { scale: 1.25, duration: 0.45, ease: "power3.out" }, 5.51);
+    tl.to("#c-cam", { scale: 1.27, duration: 2.2, ease: "none" }, 5.96);
+    // derivas por fondo (cada fondo nace ya en movimiento)
+    tl.fromTo("#c-bg1-img", { y: 0 }, { y: -9, duration: 2.3, ease: "none" }, 0);
+    tl.fromTo("#c-bg2-img", { y: -3 }, { y: -12, duration: 1.6, ease: "none" }, 2.3);
+    tl.fromTo("#c-bg3-img", { y: 0, x: 0 }, { y: -8, x: -6, duration: 1.6, ease: "none" }, 3.9);
+    tl.fromTo("#c-bg4-img", { y: -2 }, { y: -13, duration: 2.2, ease: "none" }, 5.5);
+    // lluvia de la tormenta: cae en diagonal durante su golpe
+    tl.fromTo("#c-rain-img", { y: -70, x: 20, opacity: 0.9 }, { y: 130, x: -25, duration: 1.6, ease: "none" }, 3.9);
+    tl.fromTo("#c-pulse", { opacity: 0.15 }, { opacity: 0.55, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+    // kicker ÉL REINA: máscara softLand
+    tl.fromTo("#c-kick-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+    tl.to("#c-kick", { opacity: 0, duration: 0.3, ease: "power2.in" }, 1.95);
+    tl.fromTo("#c-l1-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.0);
+    tl.fromTo("#c-kw1", { y: 18 }, { y: 0, duration: 0.4, ease: "power4.out" }, 1.8);
+    tl.to("#c-l1", { y: -40, opacity: 0, duration: 0.13, ease: "power3.in" }, 2.17);
+    tl.fromTo("#c-l2-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.3);
+    tl.fromTo("#c-kw2", { y: 18 }, { y: 0, duration: 0.4, ease: "power4.out" }, 3.55);
+    tl.to("#c-l2", { y: -40, opacity: 0, duration: 0.13, ease: "power3.in" }, 3.77);
+    tl.fromTo("#c-l3-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 3.9);
+    tl.fromTo("#c-kw3", { y: 18 }, { y: 0, duration: 0.4, ease: "power4.out" }, 5.15);
+    tl.to("#c-l3", { y: -40, opacity: 0, duration: 0.13, ease: "power3.in" }, 5.37);
+    tl.fromTo("#c-l4-in", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.5);
+    tl.fromTo("#c-kw4", { y: 18 }, { y: 0, duration: 0.4, ease: "power4.out" }, 6.5);
+
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

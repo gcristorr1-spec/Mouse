@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVerso"; src: url("assets/fonts/LiberationSerif-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoB"; src: url("assets/fonts/LiberationSerif-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoI"; src: url("assets/fonts/LiberationSerif-Italic.ttf") format("truetype"); }
+
+    #root { position: absolute; inset: 0; background: #060302; overflow: hidden; }
+    .cam { position: absolute; inset: -60px; }
+    .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .trama { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.13; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, rgba(3,1,0,0.52) 72%, rgba(0,0,0,0.94) 100%); }
+    .pulse { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,176,84,0.16) 0%, rgba(255,150,60,0) 62%); opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,2,0,0.40) 0%, rgba(4,2,0,0) 26%, rgba(4,2,0,0) 60%, rgba(4,2,0,0.85) 100%); }
+    .mask { overflow: hidden; display: block; }
+    .maskin { display: block; will-change: transform; }
+    .kw { color: #ffd97a; display: inline-block; will-change: transform; }
+
+    .hook { position: absolute; z-index: 25; left: 90px; right: 90px; top: 560px; text-align: center; }
+    .h1 { font-family: "Anton", sans-serif; font-size: 118px; letter-spacing: 2px; color: #f7ecd7; line-height: 1.08; text-shadow: 0 0 60px rgba(255,150,60,0.45), 0 8px 44px rgba(0,0,0,0.95); }
+    .h2 { font-family: "Anton", sans-serif; font-size: 64px; letter-spacing: 3px; color: #f2e7cb; line-height: 1.15; margin-top: 34px; text-shadow: 0 6px 34px rgba(0,0,0,0.95); }
+    .hrule { width: 300px; height: 4px; background: linear-gradient(90deg, rgba(217,164,65,0), #ffd97a, rgba(217,164,65,0)); margin: 36px auto 0; transform-origin: center; }
+    .mask.h1 { overflow: visible; } /* la línea 1 nace a mitad de gesto SIN recorte: el fotograma 1 se lee completo (corrección Público 2) */
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="a-cam" class="cam">
+      <div id="a-bg" class="clip" data-start="0" data-duration="4.6" data-track-index="0"><img class="bgimg" id="a-bg-img" src="assets/img/bg_cielo.png" alt=""/></div>
+      <div id="a-fg" class="clip" data-start="0" data-duration="4.6" data-track-index="1"><img class="fgimg" id="a-fg-img" src="assets/img/fg_nubes.png" alt=""/></div>
+    </div>
+    <div class="clip" data-start="0" data-duration="4.6" data-track-index="2"><img class="trama" src="assets/halftone_lines.png" alt=""/></div>
+    <div class="clip" data-start="0" data-duration="4.6" data-track-index="3"><div class="pulse" id="a-pulse"></div></div>
+    <div class="clip" data-start="0" data-duration="4.6" data-track-index="4"><div class="vig"></div></div>
+    <div class="clip" data-start="0" data-duration="4.6" data-track-index="5"><div class="scrim"></div></div>
+    <div id="a-hook" class="clip hook" data-start="0" data-duration="4.6" data-track-index="15">
+      <span class="mask h1"><span class="maskin" id="a-h1">¿QUIÉN <span class="kw" id="a-manda">MANDA</span></span></span>
+      <div class="hrule" id="a-rule"></div>
+      <span class="mask"><span class="maskin h2" id="a-h2">EN EL CIELO… ¿Y EN LA TIERRA?</span></span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // cámara: un solo grupo — empuje cruise + golpe de 1 f a 2,07 con cola softLand
+    tl.fromTo("#a-cam", { scale: 1.07 }, { scale: 1.10, duration: 2.07, ease: "none" }, 0);
+    tl.set("#a-cam", { scale: 1.175 }, 2.07);
+    tl.to("#a-cam", { scale: 1.19, duration: 0.5, ease: "power3.out" }, 2.08);
+    tl.to("#a-cam", { scale: 1.205, duration: 2.02, ease: "none" }, 2.58);
+    // parallax: fondo deriva 10 px · nubes cercanas 24 px (razón 2,4x)
+    tl.fromTo("#a-bg-img", { y: 0 }, { y: -10, duration: 4.6, ease: "none" }, 0);
+    tl.fromTo("#a-fg-img", { y: 6, x: 0 }, { y: -18, x: -8, duration: 4.6, ease: "none" }, 0);
+    // luz pulsante (vida en el cuadro)
+    tl.fromTo("#a-pulse", { opacity: 0 }, { opacity: 0.55, duration: 2.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    // gancho EN PANTALLA desde el fotograma 1: la línea 1 nace a mitad de gesto (45%)
+    tl.fromTo("#a-h1", { yPercent: 45 }, { yPercent: 0, duration: 0.233, ease: "power3.out" }, 0);
+    // línea 2: desplazamiento 12 f + opacidad ayudante 5 f (nunca solo opacidad)
+    tl.fromTo("#a-h2", { yPercent: 112, opacity: 0.3 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.3);
+    tl.fromTo("#a-h2", { filter: "blur(5px)" }, { filter: "blur(0px)", duration: 0.233, ease: "power1.out" }, 0.3);
+    // palabra clave MANDA salta sobre su sílaba tónica (0,4 s, quint-out)
+    tl.fromTo("#a-manda", { y: 18 }, { y: 0, duration: 0.4, ease: "power4.out" }, 0.95);
+    tl.fromTo("#a-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 1.0);
+    // salida accelExit (acelera), se solapa con la entrada de S2
+    tl.to("#a-hook", { y: -70, opacity: 0, duration: 0.4, ease: "power2.in" }, 4.15);
+
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVerso"; src: url("assets/fonts/LiberationSerif-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoB"; src: url("assets/fonts/LiberationSerif-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "SerifVersoI"; src: url("assets/fonts/LiberationSerif-Italic.ttf") format("truetype"); }
+
+    #root { position: absolute; inset: 0; background: #060302; overflow: hidden; }
+    .cam { position: absolute; inset: -60px; }
+    .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .trama { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.13; }
+    .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, rgba(3,1,0,0.52) 72%, rgba(0,0,0,0.94) 100%); }
+    .pulse { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,176,84,0.16) 0%, rgba(255,150,60,0) 62%); opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,2,0,0.40) 0%, rgba(4,2,0,0) 26%, rgba(4,2,0,0) 60%, rgba(4,2,0,0.85) 100%); }
+    .mask { overflow: hidden; display: block; }
+    .maskin { display: block; will-change: transform; }
+    .kw { color: #ffd97a; display: inline-block; will-change: transform; }
+
+    .doc { position: absolute; z-index: 20; left: 0; right: 0; top: 600px; display: flex; flex-direction: column; align-items: center; }
+    .doc-pill { font-family: "Anton", sans-serif; font-size: 34px; letter-spacing: 5px; color: #e8b64c; background: #0d0b08; border: 2px solid rgba(217,164,65,0.55); border-radius: 999px; padding: 12px 36px 10px; margin-bottom: 26px; box-shadow: 0 10px 34px rgba(0,0,0,0.75); will-change: transform; }
+    .doc-card { width: 880px; background: linear-gradient(168deg, #f2e7cb 0%, #ead9b8 55%, #e2cfa5 100%); color: #1d1710; font-family: "SerifVerso", serif; font-size: 47px; line-height: 1.45; text-align: center; padding: 44px 50px; border-radius: 8px; box-shadow: 0 30px 70px rgba(0,0,0,0.8), inset 0 0 60px rgba(146,110,52,0.25); will-change: transform, filter; }
+    .doc-num { font-family: "SerifVersoB", serif; color: #b3372c; font-size: 0.72em; vertical-align: super; margin-right: 8px; }
+    .vline { display: block; }
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="d-cam" class="cam">
+      <div id="d-bg" class="clip" data-start="0" data-duration="6.6" data-track-index="0"><img class="bgimg" id="d-bg-img" src="assets/img/bg_cielo.png" alt=""/></div>
+      <div id="d-fg" class="clip" data-start="0" data-duration="6.6" data-track-index="1"><img class="fgimg" id="d-fg-img" src="assets/img/fg_nubes.png" alt=""/></div>
+    </div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="2"><img class="trama" src="assets/halftone_lines.png" alt=""/></div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="3"><div class="pulse" id="d-pulse"></div></div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="4"><div class="vig"></div></div>
+    <div class="clip" data-start="0" data-duration="6.6" data-track-index="5"><div class="scrim"></div></div>
+    <div id="d-doc" class="clip doc" data-start="0.45" data-duration="6.15" data-track-index="20">
+      <div class="doc-pill" id="d-pill">SALMO 103:19</div>
+      <div class="doc-card" id="d-card">
+        <span class="mask vline"><span class="maskin" id="d-v1"><span class="doc-num">19</span>Jehová estableció en los cielos su trono,</span></span>
+        <span class="mask vline"><span class="maskin" id="d-v2">Y su reino domina sobre todos.</span></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // GOLPE DE CÁMARA de 1 fotograma (razón 0,77) + cola softLand de 0,55 s
+    tl.set("#d-cam", { scale: 1.30 }, 0);
+    tl.to("#d-cam", { scale: 1.21, duration: 0.55, ease: "power3.out" }, 0.03);
+    tl.to("#d-cam", { scale: 1.24, duration: 6.05, ease: "none" }, 0.58);
+    tl.fromTo("#d-bg-img", { y: -3 }, { y: -13, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#d-fg-img", { y: 3 }, { y: -21, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#d-pulse", { opacity: 0.2 }, { opacity: 0.55, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+    // documento: cascada pastilla -> tarjeta (3 f); la tarjeta sube softLand ya a mitad de camino
+    tl.fromTo("#d-pill", { y: 60, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.45);
+    tl.fromTo("#d-card", { y: 560, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.55);
+    tl.fromTo("#d-card", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 0.233, ease: "power1.out" }, 0.55);
+    // el versículo-documento entra COMPLETO: dos líneas por máscara, desfase 5 f (no karaoke)
+    tl.fromTo("#d-v1", { yPercent: 112 }, { yPercent: 0, duration: 0.4, ease: "power3.out" }, 1.15);
+    tl.fromTo("#d-v2", { yPercent: 112 }, { yPercent: 0, duration: 0.4, ease: "power3.out" }, 1.32);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>
