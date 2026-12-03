@@ -1,0 +1,42 @@
+[Script Info]
+Title: La joven del puente — subtítulos
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narracion,Noto Serif,33,&H00FFFFFF,&H000000FF,&H00141414,&H64000000,0,0,0,0,100,100,0,0,1,2,0,2,36,36,104,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.34,Narracion,,0,0,0,,El viento aullaba sobre el puente, y el mar, furioso,\Ngolpeaba sin descanso.
+Dialogue: 0,0:00:05.34,0:00:09.25,Narracion,,0,0,0,,Allí, aferrada a la baranda, una joven miraba el vacío…
+Dialogue: 0,0:00:09.25,0:00:12.60,Narracion,,0,0,0,,convencida de que ya no quedaba nada para ella.
+Dialogue: 0,0:00:13.30,0:00:18.07,Narracion,,0,0,0,,En su corazón solo quedaba\Nel peso de todo lo que la agobiaba.
+Dialogue: 0,0:00:18.07,0:00:21.20,Narracion,,0,0,0,,«Un paso más —pensaba— y se acaba todo».
+Dialogue: 0,0:00:21.90,0:00:26.28,Narracion,,0,0,0,,Entonces, entre la tormenta,\Napareció un hombre abrigado.
+Dialogue: 0,0:00:26.28,0:00:32.54,Narracion,,0,0,0,,Avanzó despacio, con las manos en alto,\Ncomo quien se acerca a un corazón herido.
+Dialogue: 0,0:00:32.54,0:00:35.90,Narracion,,0,0,0,,«Por favor —le dijo, sereno—, no lo hagas».
+Dialogue: 0,0:00:36.60,0:00:40.39,Narracion,,0,0,0,,Ella negó con la cabeza,\Naferrándose aún más fuerte.
+Dialogue: 0,0:00:40.39,0:00:45.74,Narracion,,0,0,0,,Pero él no se rindió: «Hubo alguien que se sacrificó\Ny tomó una decisión…
+Dialogue: 0,0:00:45.74,0:00:48.41,Narracion,,0,0,0,,¿quieres que te cuente la historia?»
+Dialogue: 0,0:00:48.41,0:00:52.20,Narracion,,0,0,0,,Y ella, todavía al borde, susurró:\N«Sí… cuéntamela».
+Dialogue: 0,0:00:52.90,0:00:58.27,Narracion,,0,0,0,,«Hubo un Rey —comenzó él— que dejó su reino,\Nsu trono y su gloria,
+Dialogue: 0,0:00:58.27,0:01:00.91,Narracion,,0,0,0,,y vino a morir por la humanidad.
+Dialogue: 0,0:01:00.91,0:01:05.20,Narracion,,0,0,0,,Su nombre es Jesús.\NÉl ya tomó esa decisión… por ti».
+Dialogue: 0,0:01:05.90,0:01:09.67,Narracion,,0,0,0,,«¿Y por qué harías tú ese sacrificio?»\N—le preguntó—.
+Dialogue: 0,0:01:09.67,0:01:13.58,Narracion,,0,0,0,,Ella rompió a llorar: «Porque a nadie le he importado…
+Dialogue: 0,0:01:13.58,0:01:17.50,Narracion,,0,0,0,,nadie se ha preocupado por mí.\NSiempre he estado sola».
+Dialogue: 0,0:01:18.20,0:01:21.34,Narracion,,0,0,0,,«El mundo te ha dejado sola —respondió él—,
+Dialogue: 0,0:01:21.34,0:01:26.38,Narracion,,0,0,0,,pero Jesús ya hizo ese sacrificio; no por Él:\Npor todos… hasta por ti.
+Dialogue: 0,0:01:26.38,0:01:29.01,Narracion,,0,0,0,,Él está con nosotros todos los días.
+Dialogue: 0,0:01:29.01,0:01:32.23,Narracion,,0,0,0,,Él me envió a decirte que te ama… yo te amo.
+Dialogue: 0,0:01:32.23,0:01:36.10,Narracion,,0,0,0,,Tienes una oportunidad:\Nuna vida nueva en sus brazos».
+Dialogue: 0,0:01:36.80,0:01:41.70,Narracion,,0,0,0,,Una lágrima rodó por su mejilla,\Ny el viento fuerte se la llevó,
+Dialogue: 0,0:01:41.70,0:01:44.51,Narracion,,0,0,0,,como si el cielo mismo la recibiera.
+Dialogue: 0,0:01:44.51,0:01:47.70,Narracion,,0,0,0,,«¿Él… me ama? —susurró—. ¿Él me perdona?»
+Dialogue: 0,0:01:48.40,0:01:53.37,Narracion,,0,0,0,,«Déjame tocar tu mano —le dijo, extendiéndola—\Ny ven a mis brazos».
+Dialogue: 0,0:01:53.37,0:01:55.70,Narracion,,0,0,0,,Ella dudó un instante… y cedió.
+Dialogue: 0,0:01:55.70,0:02:01.50,Narracion,,0,0,0,,Y en ese abrazo, sobre el puente,\Nla tormenta dejó de tener la última palabra.
