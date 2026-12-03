@@ -1,0 +1,48 @@
+[Script Info]
+Title: El niño que no veía — subtítulos PROVISIONALES (re-sincronizar a Rafael)
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narracion,Noto Serif,33,&H00FFFFFF,&H000000FF,&H00141414,&H64000000,0,0,0,0,100,100,0,0,1,2,0,2,36,36,104,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.48,Narracion,,0,0,0,,Para él, el mundo no tenía colores ni rostros:
+Dialogue: 0,0:00:03.48,0:00:07.56,Narracion,,0,0,0,,solo sonidos, sombras y manos que no siempre ayudaban.
+Dialogue: 0,0:00:07.56,0:00:10.28,Narracion,,0,0,0,,Había nacido ciego y, desde pequeño,
+Dialogue: 0,0:00:10.28,0:00:13.68,Narracion,,0,0,0,,muchos lo trataban como si no estuviera allí.
+Dialogue: 0,0:00:14.38,0:00:18.56,Narracion,,0,0,0,,En la escuela pasaban junto a él como si fuera invisible.
+Dialogue: 0,0:00:18.56,0:00:20.98,Narracion,,0,0,0,,Algunos se reían; otros señalaban
+Dialogue: 0,0:00:20.98,0:00:23.55,Narracion,,0,0,0,,y lo empujaban cuando nadie miraba.
+Dialogue: 0,0:00:23.55,0:00:26.78,Narracion,,0,0,0,,Él caía… y, sin ayuda, se volvía a levantar.
+Dialogue: 0,0:00:27.48,0:00:31.46,Narracion,,0,0,0,,No conoció el abrazo de su padre ni la voz de su madre:
+Dialogue: 0,0:00:31.46,0:00:33.77,Narracion,,0,0,0,,murieron cuando era muy pequeño.
+Dialogue: 0,0:00:33.77,0:00:38.25,Narracion,,0,0,0,,Creció en un orfanato, entre camas iguales y puertas cerradas,
+Dialogue: 0,0:00:38.25,0:00:41.00,Narracion,,0,0,0,,esperando una familia que nunca llegó.
+Dialogue: 0,0:00:41.70,0:00:44.60,Narracion,,0,0,0,,Un día, también aquel lugar quedó atrás.
+Dialogue: 0,0:00:44.60,0:00:48.82,Narracion,,0,0,0,,Terminó en la calle, con una manta vieja y una lata vacía,
+Dialogue: 0,0:00:48.82,0:00:52.30,Narracion,,0,0,0,,pidiendo pan… y que alguien lo ayudara a cruzar.
+Dialogue: 0,0:00:53.00,0:00:54.99,Narracion,,0,0,0,,La ciudad pasaba de prisa.
+Dialogue: 0,0:00:54.99,0:00:58.73,Narracion,,0,0,0,,Unos dejaban una moneda; otros apartaban su mano.
+Dialogue: 0,0:00:58.73,0:01:02.02,Narracion,,0,0,0,,A veces lo empujaban y caía sobre la acera.
+Dialogue: 0,0:01:02.02,0:01:04.92,Narracion,,0,0,0,,Pero respiraba hondo, buscaba su lata…
+Dialogue: 0,0:01:04.92,0:01:06.68,Narracion,,0,0,0,,y se volvía a levantar.
+Dialogue: 0,0:01:07.38,0:01:10.79,Narracion,,0,0,0,,Una tarde se detuvo junto a una calle ancha.
+Dialogue: 0,0:01:10.79,0:01:12.96,Narracion,,0,0,0,,Oyó pasos, motores y viento.
+Dialogue: 0,0:01:12.96,0:01:15.98,Narracion,,0,0,0,,Extendió su mano temblando: «Por favor…
+Dialogue: 0,0:01:15.98,0:01:18.62,Narracion,,0,0,0,,¿alguien puede ayudarme a cruzar?»
+Dialogue: 0,0:01:18.62,0:01:20.94,Narracion,,0,0,0,,Las sombras siguieron pasando.
+Dialogue: 0,0:01:21.64,0:01:24.09,Narracion,,0,0,0,,Entonces, una mano tomó la suya.
+Dialogue: 0,0:01:24.09,0:01:27.91,Narracion,,0,0,0,,No lo empujó ni lo apartó: lo sostuvo con ternura.
+Dialogue: 0,0:01:27.91,0:01:30.35,Narracion,,0,0,0,,Y una voz llena de amor le dijo:
+Dialogue: 0,0:01:30.35,0:01:33.64,Narracion,,0,0,0,,«Tus pecados te son perdonados; eres sano».
+Dialogue: 0,0:01:34.34,0:01:36.21,Narracion,,0,0,0,,Y la oscuridad se abrió.
+Dialogue: 0,0:01:36.21,0:01:39.02,Narracion,,0,0,0,,Primero vio la mano que lo sostenía;
+Dialogue: 0,0:01:39.02,0:01:42.15,Narracion,,0,0,0,,después, el cielo; después, los rostros.
+Dialogue: 0,0:01:42.15,0:01:43.86,Narracion,,0,0,0,,¡El mundo tenía color!
+Dialogue: 0,0:01:43.86,0:01:46.83,Narracion,,0,0,0,,Y, llorando de asombro, siguió a Aquel
+Dialogue: 0,0:01:46.83,0:01:48.78,Narracion,,0,0,0,,que le devolvió la vista.
