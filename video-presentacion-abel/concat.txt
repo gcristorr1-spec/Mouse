@@ -1,0 +1,3 @@
+file '/home/hatch/workspace/video-presentacion-abel/tramos/tramoA.mp4'
+file '/home/hatch/workspace/video-presentacion-abel/tramos/tramoB.mp4'
+file '/home/hatch/workspace/video-presentacion-abel/tramos/tramoC.mp4'
