@@ -1,0 +1,24 @@
+[Script Info]
+Title: PAN ep2 - La palabra de hoy (la luz)
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Bottom,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H88000000,-1,0,0,0,100,100,0,0,1,2,0,2,60,60,110,1
+Style: AboveCard,Noto Sans,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H88000000,-1,0,0,0,100,100,0,0,1,2,0,2,60,60,550,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.50,Bottom,,0,0,0,,¡Hola! ¡Yo soy Pan!\NY la palabra de hoy es… ¡la luz!
+Dialogue: 0,0:00:04.50,0:00:07.10,AboveCard,,0,0,0,,Jesús dijo: “Yo soy\Nla luz del mundo;
+Dialogue: 0,0:00:07.10,0:00:11.17,AboveCard,,0,0,0,,el que me sigue, no andará\Nen tinieblas”. Juan 8:12.
+Dialogue: 0,0:00:11.20,0:00:15.07,AboveCard,,0,0,0,,En hebreo, luz se dice “or”;\Ny en griego, “fos”.
+Dialogue: 0,0:00:15.10,0:00:19.26,Bottom,,0,0,0,,En los tiempos de la Biblia,\Nlas casas se alumbraban\Ncon lámparas de aceite,
+Dialogue: 0,0:00:19.26,0:00:22.42,Bottom,,0,0,0,,y en el templo ardía\Nla menorá de oro.
+Dialogue: 0,0:00:22.40,0:00:24.82,Bottom,,0,0,0,,¡Jesús es la luz\Nque alumbra tu vida!
+# ELIMINADO 2026-12-02 (corrección Público 2 / Supervisor v1): el subtítulo del llamado
+# 24.82–28.23 duplicaba palabra por palabra la tarjeta final (25.0–30.0); la tarjeta
+# ya muestra el llamado en voz y en pantalla. Se conserva solo el subtítulo 22.40–24.82.
