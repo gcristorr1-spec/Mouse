@@ -1,0 +1,72 @@
+{
+  "format": "opencut-ia-project",
+  "version": 1,
+  "name": "prueba-opencut-ia",
+  "created": "2026-12-08T18:33:06+00:00",
+  "modified": "2026-12-08T18:33:06+00:00",
+  "fps": 30,
+  "tracks": [
+    {
+      "id": "video-1",
+      "type": "video",
+      "clips": [
+        {
+          "id": "d937d526",
+          "kind": "av",
+          "source": "/home/hatch/workspace/your_files/clip-vigilia-30s-whatsapp.mp4",
+          "in": 2.0,
+          "out": 14.0,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "id": "audio-1",
+      "type": "audio",
+      "clips": []
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "clips": [
+        {
+          "id": "ecd28db4",
+          "kind": "text",
+          "text": "PRUEBA · OPENCUT IA",
+          "start": 0.0,
+          "end": 3.0,
+          "position": "top",
+          "fontsize": 54,
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "id": "sub-1",
+      "type": "subtitle",
+      "clips": [
+        {
+          "id": "5e24f891",
+          "kind": "subtitle",
+          "text": "Editado por una IA con OpenCut IA",
+          "start": 0.5,
+          "end": 4.0
+        },
+        {
+          "id": "0abbebf2",
+          "kind": "subtitle",
+          "text": "Servidor MCP + ffmpeg, sin tocar un editor",
+          "start": 4.5,
+          "end": 8.0
+        },
+        {
+          "id": "611263b8",
+          "kind": "subtitle",
+          "text": "Preset WhatsApp · 720x1280 · faststart",
+          "start": 8.5,
+          "end": 11.5
+        }
+      ]
+    }
+  ]
+}

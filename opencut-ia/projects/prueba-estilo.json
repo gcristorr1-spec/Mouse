@@ -1,0 +1,64 @@
+{
+  "format": "opencut-ia-project",
+  "version": 1,
+  "name": "prueba-estilo",
+  "created": "2026-12-08T18:38:22+00:00",
+  "modified": "2026-12-08T18:38:29+00:00",
+  "fps": 30,
+  "style": {
+    "grade_filter": "eq=contrast=0.902:saturation=1.581:brightness=-0.100,colorbalance=rs=0.088:gs=0.000:bs=-0.088:rm=0.071:gm=0.000:bm=-0.071",
+    "grade_basis": "relativo (medido sobre el primer clip)",
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fit": "pad",
+    "loudness_lufs": -15.52,
+    "text_defaults": {
+      "position": "bottom",
+      "fontsize": 64,
+      "color": "white"
+    }
+  },
+  "transition": {
+    "type": "none",
+    "duration": 0.5
+  },
+  "ducking": {
+    "enabled": false,
+    "threshold_db": -30.0,
+    "ratio": 6.0
+  },
+  "watermark": null,
+  "tracks": [
+    {
+      "id": "video-1",
+      "type": "video",
+      "clips": [
+        {
+          "id": "289539ea",
+          "kind": "av",
+          "source": "/home/hatch/workspace/your_files/clip-vigilia-30s.mp4",
+          "in": 0.0,
+          "out": 10.0,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "id": "audio-1",
+      "type": "audio",
+      "clips": []
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "clips": []
+    },
+    {
+      "id": "sub-1",
+      "type": "subtitle",
+      "clips": []
+    }
+  ]
+}

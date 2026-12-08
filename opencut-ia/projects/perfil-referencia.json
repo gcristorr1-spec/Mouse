@@ -1,0 +1,84 @@
+{
+  "source": "/home/hatch/workspace/your_files/apocalipsis-capitulo-1-patmos-9x16.mp4",
+  "analyzed_file": "/home/hatch/workspace/your_files/apocalipsis-capitulo-1-patmos-9x16.mp4",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "aspect": "9:16",
+    "duration": 119.0
+  },
+  "rhythm": {
+    "cuts": 0,
+    "cut_times": [],
+    "cuts_per_minute": 0.0,
+    "avg_shot_length_s": 119.0
+  },
+  "color": {
+    "mean_rgb": [
+      68.7,
+      55.2,
+      34.5
+    ],
+    "luma_mean": 56.6,
+    "luma_std_contrast": 66.3,
+    "saturation_mean": 0.661,
+    "warmth_r_minus_b": 34.2,
+    "palette": [
+      {
+        "hex": "#000000",
+        "share": 0.618
+      },
+      {
+        "hex": "#ffffaa",
+        "share": 0.084
+      },
+      {
+        "hex": "#555500",
+        "share": 0.08
+      },
+      {
+        "hex": "#550000",
+        "share": 0.08
+      },
+      {
+        "hex": "#aa5500",
+        "share": 0.038
+      }
+    ],
+    "text": {
+      "method": "band-edge-heuristic (sin OCR)",
+      "top_edge_density": 2.99,
+      "bottom_edge_density": 3.26,
+      "top_likely_text": false,
+      "bottom_likely_text": false,
+      "dominant_position": "none-detected"
+    }
+  },
+  "audio": {
+    "integrated_lufs": -15.52,
+    "true_peak_db": -1.6,
+    "lra": 4.2,
+    "threshold_lufs": -25.69
+  },
+  "derived": {
+    "grade_filter": {
+      "filter": "eq=contrast=1.275:saturation=1.600:brightness=-0.080,colorbalance=rs=0.067:gs=0.000:bs=-0.067:rm=0.054:gm=0.000:bm=-0.054",
+      "contrast": 1.275,
+      "saturation": 1.6,
+      "brightness": -0.08,
+      "warmth_shift": 0.134
+    },
+    "loudness_target_lufs": -15.52,
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "text_defaults": {
+      "position": "bottom",
+      "fontsize": 64,
+      "color": "white"
+    }
+  },
+  "note": "Perfil de ESTILO medido de la referencia. No contiene ni reutiliza su contenido (metraje/música)."
+}
