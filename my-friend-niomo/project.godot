@@ -1,0 +1,40 @@
+; Engine configuration file.
+; ALDEA SERENA — 10 paisajes HD-2D en un solo juego (Godot 4.7.2, gl_compatibility).
+
+config_version=5
+
+[application]
+
+config/name="My Friend Ñiomo"
+run/main_scene="res://escenas/juego.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icono.png"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=false
+window/handheld/orientation=4
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+
+3d/run_on_separate_thread=false
+
+[shader_globals]
+
+viento={"type": "float", "value": 0.6}
+reloj_clima={"type": "float", "value": 0.0}
+rafaga_x={"type": "float", "value": -9999.0}
+rafaga={"type": "float", "value": 0.0}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=2
+scaling_3d/scale=0.85
+environment/defaults/default_clear_color=Color(0.05, 0.06, 0.1, 1)
