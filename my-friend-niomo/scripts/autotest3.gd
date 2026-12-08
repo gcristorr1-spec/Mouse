@@ -37,6 +37,14 @@ const PRESUPUESTO := {
 func _ready() -> void:
 	_juego = load("res://escenas/juego.tscn").instantiate()
 	add_child(_juego)
+	# v1.2: los hostigadores de los mundos 5/6/7 se apagan SOLO en esta
+	# suite (su flag `activo` existe para eso): la cadena mide puertas y
+	# llamas con determinismo, y las criaturas se prueban VIVAS en la
+	# sonda_bichos. LA SOMBRA del mundo 10, en cambio, queda ACTIVA:
+	# la pierna final la verifica cazando (ver paso «sombra_viva»).
+	for wid in _juego._hostigadores.keys():
+		(_juego._hostigadores[wid] as Hostigadores).activo = false
+	_log("hostigadores 5/6/7 en paz (se prueban vivos en sonda_bichos); la Sombra queda activa")
 	for h in _juego.get_children():
 		if h is CanvasLayer and (h as CanvasLayer).layer == 2:
 			h.visible = false
@@ -220,6 +228,7 @@ func _preparar_cadena() -> void:
 		["cruzar", 1, "m09", [[9, 6.0, 14.1]]],
 		["portal", 1, 10, true],
 		["cruzar", 10, "hub", [[1, 16.0, -11.6], [1, 16.0, -12.6]]],
+		["sombra_viva", 90],
 	]
 
 func _iniciar_paso() -> void:
@@ -253,6 +262,37 @@ func _ejecutar_paso() -> void:
 		return
 	var tipo := String(_paso_actual[0])
 	match tipo:
+		"sombra_viva":
+			# v1.2: con la Sombra ACTIVA en el mundo 10, se verifica que
+			# existe, que está presente y despierta, y que CIERRA
+			# distancia sobre Ñiomo sin alcanzarlo aún (nace a ~34 m;
+			# en 90 frames recorta ~7 m: caza de verdad, sin muerte
+			# todavía — la muerte y su cinemática se prueban en la
+			# sonda_auditoria2).
+			var s = _juego._sombra
+			if s == null:
+				_terminar(false, "no existe la Sombra en el mundo 10")
+				return
+			if _sub == 0:
+				if not (s.activo and s.presente):
+					_terminar(false, "la Sombra no está activa y presente en el mundo 10")
+					return
+				_pos_chequeo = s.global_position
+				_sub = 1
+				_sub_t = 0
+			else:
+				_sub_t += 1
+				if _juego._en_cine:
+					_terminar(false, "la Sombra alcanzó a Ñiomo durante la verificación (demasiado rápida)")
+					return
+				if _sub_t >= int(_paso_actual[1]):
+					var d0: float = _pos_chequeo.distance_to(_juego._jugador.global_position)
+					var d1: float = s.global_position.distance_to(_juego._jugador.global_position)
+					if not (d1 < d0 - 2.0):
+						_terminar(false, "la Sombra no cierra distancia (%.1f → %.1f m)" % [d0, d1])
+						return
+					_log("SOMBRA VIVA OK: caza activa en el mundo 10 (%.1f → %.1f m)" % [d0, d1])
+					_fin_paso()
 		"portal":
 			var puerta := _puerta_de(int(_paso_actual[1]), int(_paso_actual[2]))
 			var esperado := bool(_paso_actual[3])

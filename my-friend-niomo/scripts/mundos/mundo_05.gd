@@ -76,11 +76,13 @@ static func construir(c) -> void:
 	t3.rotation.z = deg_to_rad(90)
 	t3.rotation.y = deg_to_rad(35)
 
-	# ---- dunas bajas en los bordes (sin colisión, solo relieve visual)
+	# ---- dunas bajas en los bordes. v1.2: CON colisión (elipsoide que
+	# hereda el aplastado visual): sin ella Ñiomo se hundía en la arena y
+	# empujaba contra el muro invisible del borde = «se pega, se bugea».
 	var arena = c.mat("dirt", Color(1.28, 1.03, 0.63))
-	c.esfera(Vector3(-20, 0, -14), 7.0, arena, false, 0.18)
-	c.esfera(Vector3(20, 0, 14.5), 6.0, arena, false, 0.18)
-	c.esfera(Vector3(-20.5, 0, 13), 5.0, arena, false, 0.18)
-	c.esfera(Vector3(20.5, 0, -15), 5.5, arena, false, 0.18)
-	c.esfera(Vector3(-1, 0, -15.5), 5.0, arena, false, 0.18)
-	c.esfera(Vector3(-21, 0, -1), 4.5, arena, false, 0.18)
+	c.esfera(Vector3(-20, 0, -14), 7.0, arena, true, 0.18)
+	c.esfera(Vector3(20, 0, 14.5), 6.0, arena, true, 0.18)
+	c.esfera(Vector3(-20.5, 0, 13), 5.0, arena, true, 0.18)
+	c.esfera(Vector3(20.5, 0, -15), 5.5, arena, true, 0.18)
+	c.esfera(Vector3(-1, 0, -15.5), 5.0, arena, true, 0.18)
+	c.esfera(Vector3(-21, 0, -1), 4.5, arena, true, 0.18)

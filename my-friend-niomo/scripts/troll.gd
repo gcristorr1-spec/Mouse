@@ -34,6 +34,7 @@ var _brazo_d: MeshInstance3D
 var _etiqueta: Label3D
 var _zzz: Label3D
 var _t := 0.0
+var _t_zzz := 0.0   # v1.2.1: el Zzz se refresca a ~8 Hz, no por frame
 var _tumbado := 0.0  # 0 de pie, 1 tumbado
 
 func _mat(color: Color, rough := 0.9) -> StandardMaterial3D:
@@ -226,8 +227,14 @@ func _physics_process(delta: float) -> void:
 	_raiz.rotation.x = -_tumbado * deg_to_rad(78)
 	_raiz.position.y = _tumbado * 0.25 + (absf(sin(_t * 3.4)) * 0.07 if estado != "dormido" and Vector2(velocity.x, velocity.z).length() > 0.3 else 0.0)
 	if estado == "dormido":
-		_zzz.position.y = 1.6 + sin(_t * 1.4) * 0.15
-		_zzz.modulate.a = 0.65 + 0.35 * sin(_t * 2.2)
+		# v1.2.1: tocar modulate/posición de un Label3D cada frame de
+		# física obliga a re-subir su textura en algunos drivers móvil;
+		# a ~8 Hz el parpadeo se ve igual y el coste desaparece.
+		_t_zzz += delta
+		if _t_zzz >= 0.12:
+			_t_zzz = 0.0
+			_zzz.position.y = 1.6 + sin(_t * 1.4) * 0.15
+			_zzz.modulate.a = 0.65 + 0.35 * sin(_t * 2.2)
 
 	match estado:
 		"patrulla":

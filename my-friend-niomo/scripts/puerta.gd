@@ -31,6 +31,13 @@ var _arcos: Array = []
 var _mat_arco: StandardMaterial3D
 var _chispas: GPUParticles3D
 var _chispas_mat: ParticleProcessMaterial
+## multiplicador de chispas (perfiles de calidad / red FPS, v1.2):
+## el juego lo fija; refrescar_chispas() reaplica el amount resultante.
+var mult_chispas := 1.0
+
+func refrescar_chispas() -> void:
+	if _chispas != null:
+		_chispas.amount = maxi(1, int(round((26.0 if es_portal else 10.0) * mult_chispas)))
 var _fase := 0.0
 
 const PORTAL_SHADER := """
@@ -203,7 +210,7 @@ func set_portal(abierta: bool) -> void:
 		_luz.light_color = Color(0.45, 0.8, 1.0)
 		_luz.omni_range = 3.4
 		# chispas eléctricas: rápidas, anchas, que caen
-		_chispas.amount = 26
+		_chispas.amount = maxi(1, int(round(26.0 * mult_chispas)))
 		_chispas.lifetime = 0.7
 		_chispas_mat.spread = 55.0
 		_chispas_mat.gravity = Vector3(0, -2.2, 0)
@@ -214,7 +221,7 @@ func set_portal(abierta: bool) -> void:
 		_luz.light_color = Color(1.0, 0.35, 0.2)
 		_luz.light_energy = 0.55
 		_luz.omni_range = 2.2
-		_chispas.amount = 10
+		_chispas.amount = maxi(1, int(round(10.0 * mult_chispas)))
 		_chispas.lifetime = 1.6
 		_chispas_mat.spread = 18.0
 		_chispas_mat.gravity = Vector3.ZERO

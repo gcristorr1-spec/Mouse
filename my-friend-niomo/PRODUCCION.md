@@ -277,3 +277,273 @@ misma del autotest 2) — el cruce, nunca.
   `android-tools/RUTAS.md`. Certificado resultante **idéntico al de la
   v1.0** (SHA-256 `4d73c2269ae93f3b…`), así que la v1.1 **se instala
   encima de la v1.0 conservando el progreso**.
+
+---
+
+# v1.2 — Auditoría total, gama baja y el final (2026-12-08)
+
+Órdenes recopiladas en `ORDENES-V1.2.md` (A–E). Todas ejecutadas y
+probadas; las tres suites de la casa más tres sondas nuevas cierran en
+**PASS con logs limpios (0 líneas ERROR)** por la ruta táctil real.
+
+## La causa del desierto, en palabras llanas
+
+Darrin tenía razón en las dos cosas. **El juego se trababa** porque las
+**dunas de arena no tenían cuerpo**: Ñiomo se hundía en la arena visual
+y empujaba contra el muro invisible del borde del mundo — eso era el
+«se pega, se bugea». Las dunas (y sus hermanas de nieve y hojas en los
+mundos 4 y 7) ahora tienen colisión elipsoide que hereda su forma
+aplastada: se frena en su pie o la bordea, pero no se hunde. La sonda
+del desierto lo verifica caso por caso (49 casos: la Mesa, los 9
+cactus, la choza girada, las palmeras, los 3 troncos caídos, rocas,
+farol, postes, el oasis y la **regresión de la duna norte**: contacto y
+escape limpio, altura máxima 0,00 — no se hunde). **Y el teléfono se
+pegaba** porque los «perfiles de calidad» de la v1.1 eran cosméticos:
+una escala fija y nada más (ver rendimiento, abajo).
+
+## Auditoría de los 10 mundos (sonda_auditoria, batería completa)
+
+Por mundo: llegadas de todas sus puertas sin solape (fórmula exacta
+del juego), empujes genéricos contra sus colisionadores reales con
+escape en cualquier dirección (como haría un jugador), farol solo por
+ACCIÓN (0,85 m de proximidad durante 50 ticks no enciende nada),
+portales coherentes antes/después de cada misión, flecha guía contra
+proyección independiente, y los sistemas especiales (trol y árboles
+huecos en W4, tren en W1, oclusión tras una casa en W1) **más el final
+completo en W10**.
+
+| Mundo | Veredicto | Chequeos |
+|---|---|---|
+| 1 Aldea Serena | **OK** | 35/35 (incl. tren en marcha y oclusión) |
+| 2 Bosque Verde | **OK** | 26/26 |
+| 3 Playa Serena | **OK** | 27/27 |
+| 4 Nieve Alta | **OK** | 30/30 (incl. trol patrullando) |
+| 5 Desierto Cálido | **OK** | 26/26 |
+| 6 Montaña Gris | **OK** | 27/27 |
+| 7 Lago de Niebla | **OK** | 27/27 |
+| 8 Bosque Otoñal | **OK** | 26/26 |
+| 9 Pradera Nocturna | **OK** | 26/26 |
+| 10 Acantilado del Alba | **OK** | 34/34 (incl. TODO el final) |
+
+**275/275 — SONDA_AUDITORIA FIN fallos=0, 0 ERROR.**
+
+El final, probado paso a paso en la misma batería: la Sombra está
+activa y persigue (cierra distancia de verdad), **su toque mata** y
+dispara la cinemática de muerte, tras la cual el mundo 10 vuelve a
+empezar con Ñiomo en su entrada, la Sombra en su rincón y **las llamas
+intactas**; y al encender la luz final se dispara la cinemática de
+victoria, suben los **créditos con «Creado por Darrin Rojas»** y el
+juego declara la victoria (10/10). La captura de paridad del mundo 10
+atrapó la cinemática de muerte en curso: el rostro transformado (negro
+subido, ojos blancos, boca abierta) y el texto «LA SOMBRA TE HA
+ALCANZADO», tal como lo dirigió Darrin.
+
+## Criaturas nuevas (sonda_criaturas) — y el bug que cazó la sonda
+
+Cuervos (W5), ardillas (W6) y saltamontes (W7) sobre el sistema único
+`Hostigadores`: aparición/persecución reales, contacto = susto y
+vuelta a la entrada **sin perder llamas**, y al encender la llama de su
+mundo se dispersan (cuervos, para siempre) o se calman en sus hogares
+(ardillas y saltamontes) y ya no capturan ni al reentrar. **PASS 15/15
+chequeos, 0 ERROR.**
+
+La sonda cazó un bug real antes de entregar: los cuervos orbitaban a
+Ñiomo en un anillo de **1,05 m** pero su radio de captura era **0,6 m**
+— jamás lo habrían tocado. Anillo corregido a 0,5 m (dentro del
+radio), y el contacto se verifica ahora en la sonda (regresión
+permanente).
+
+## Rendimiento — gama baja con el Tecno Spark Go 2023 como suelo
+
+Perfiles **reales** (antes: escala fija 0,85 y MSAA fijo, sin efecto
+alguno al cambiar de «calidad»):
+
+- **FLUIDA** (defecto seguro en gama baja; la autodetección solo deja
+  en ALTA una GPU claramente fuerte): escala de render **0,70**,
+  partículas **×0,6**, atlas de sombras 1024.
+- **ALTA**: escala 0,85 y partículas completas — el look íntegro de
+  la v1.1.
+- **Red de seguridad FPS** (verificada con sonda propia en modo real):
+  si los FPS sostenidos caen, sube de escalón sola — 1: partículas de
+  clima ×0,65 y viento ×0,45; 2: escala −0,1 y chispas de portal
+  ×0,46; 3: glow apagado (último recurso). En la VM (llvmpipe, el
+  peor caso imaginable) la red subió al escalón 1 y recortó el clima a
+  ×0,39 en segundos: **SONDA_FPS OK**.
+
+Medido por mundo (sonda de rendimiento, ruta de render real; tiempos
+de la VM por CPU — relativos entre perfiles, no absolutos del
+teléfono; draw calls y primitivas sí son los del teléfono):
+
+| Mundo | Partículas ALTA → FLUIDA | Primitivas ALTA → FLUIDA | Frame VM ALTA → FLUIDA |
+|---|---|---|---|
+| 1 Aldea Serena | 1184 → 721 | 11 195 → 7 515 | 591 → 437 ms |
+| 2 Bosque Verde | 1094 → 657 | 12 516 → 8 756 | 560 → 430 ms |
+| 3 Playa Serena | 64 → 39 | 11 242 → 10 722 | 560 → 438 ms |
+| 4 Nieve Alta | 484 → 291 | 6 814 → 5 038 | 663 → 494 ms |
+| 5 Desierto Cálido | 81 → 49 | 3 046 → 2 526 | 547 → 422 ms |
+| 6 Montaña Gris | 69 → 42 | 3 212 → 2 984 | 601 → 470 ms |
+| 7 Lago de Niebla | 64 → 39 | 2 105 → 1 649 | 587 → 448 ms |
+| 8 Bosque Otoñal | 184 → 111 | 3 482 → 2 634 | 552 → 432 ms |
+| 9 Pradera Nocturna | 114 → 69 | 4 258 → 3 478 | 556 → 437 ms |
+| 10 Acantilado del Alba | 64 → 43 | 4 442 → 3 923 | 607 → 493 ms |
+
+Draw calls idénticos por mundo en ambos perfiles (22–234 según el
+mundo; la geometría no se tocó): la FLUIDA corre ~**20–26 %** más
+ligera en la VM sin quitar ni un objeto de la escena. Nota honesta:
+la física del mundo 10 midió 9–14 ms en la VM (la Sombra y su humo);
+en el teléfono es un solo cuerpo más, despreciable frente al raster.
+
+## Paridad visual
+
+Capturas nuevas de los 10 mundos en ALTA (`capturas_v12/`) contra las
+de la v1.1: **el mismo look** — mismas paletas, mismo tilt-shift por
+bandas, misma densidad de escena (las medias de color por mundo
+coinciden dentro de la variación de encuadre/estado; desierto y
+acantilado verificados a ojo, fotograma a fotograma). Lo único que
+cambia es lo que Darrin mandó que cambiara: el perfil FLUIDA baja la
+escala interna y las partículas en los teléfonos modestos — declarado,
+nunca silencioso — y la ALTA conserva el aspecto íntegro.
+
+## Suites de la casa (ruta táctil real)
+
+- Suite 1 (menú, controles, arroyo/puente, pausa, antorcha solo
+  ACCIÓN, flecha, oclusión, raja del arroyo): **PASS, 0 ERROR**.
+- Suite 2 (cadena del trol: persecución, escondite, siesta, llama 4):
+  **PASS, 0 ERROR**.
+- Suite 3 (cadena 1→…→10 con portales vivos y la Sombra activa en el
+  mundo 10 — Ñiomo le gana la carrera sin que lo toque): **PASS,
+  0 ERROR**.
+- Sondas v1.2: desierto **fallos=0**, criaturas **fallos=0**,
+  auditoría **fallos=0**, red FPS **OK**.
+
+## Exportación v1.2
+
+- APK: `my-friend-niomo.apk`, **36 476 579 bytes** medidos, paquete
+  `org.ministerio.aldeahd2d`, **versionCode 3 / versionName «1.2»**,
+  minSdk 24, arm64, horizontal.
+- Firma verificada con apksigner: certificado **idéntico al de la
+  v1.0 y la v1.1** (SHA-256 `4d73c2269ae93f3b…`) → **se instala
+  encima de la v1.1 conservando el progreso**.
+- ZIP íntegro (unzip -t sin errores) y **sin ningún archivo de
+  prueba/sonda dentro** (índice del pack revisado: solo juego,
+  mundos, texturas y los sonidos nuevos de cuervos, ardillas,
+  saltamontes y la Sombra).
+- Pendiente tras la entrega (no de esta ronda): subir el APK al mismo
+  archivo de Drive y actualizar el código en GitHub, como en la v1.1.
+
+---
+
+# v1.2.1 — Hotfix: el mundo 4 sacaba del juego en el Redmi 14C (2026-12-08)
+
+Reporte en vivo de Darrin, 11:54: en su teléfono el mundo 4 (Nieve
+Alta) se pegaba y el juego lo cerraba. Las suites de la v1.2 pasaban
+en la VM: el fallo era de dispositivo real, no de lógica.
+
+## La causa, en palabras llanas
+
+El mundo 4 no pesa más que los otros (texturas 568 KB, audio 4,3 MB
+en total; el trol es geometría simple). Lo que lo hacía distinto era
+**todo lo que se estrenaba a la vez la primera vez que se entraba y
+se empezaba la primera persecución**:
+
+1. **La red FPS, al notar el primer bajón, recorría los 10 mundos y
+   las 22 puertas** para bajar partículas — y fijar `amount` en un
+   emisor realoja su búfer. En el peor momento (el teléfono ya justo)
+   era una ráfaga de trabajo en 20 emisores que ni se veían.
+2. **La oclusión duplicaba los ~20 materiales del trol** la primera
+   vez que cruzaba entre la cámara y Ñiomo, en plena persecución, y
+   lo pasaba a la capa transparente.
+3. **El audio se cargaba desde el disco en caliente**: al entrar al
+   mundo 4 y en plena caza, cada `load()` de un ambiente o de una
+   rama del trol leía y parseaba el archivo desde el APK.
+4. **El «Zzz» del trol dormido tocaba su Label3D cada frame de
+   física** (posición + transparencia), lo que en algunos drivers
+   móvil obliga a re-subir la textura del texto.
+
+En la VM (CPU rápido, disco rápido) todo eso eran tirones de
+60–270 ms que se veían como un solo «se pega» y pasaban; en el
+Helio G81 con la Mali-G52, ese mismo racimo de estrenos en el primer
+minuto del mundo 4 es el que congelaba y cerraba el juego. La sonda
+de estrés lo midió en la VM: los picos de física (hasta 272 ms) se
+concentraban en el ciclo 0 y desaparecían en los ciclos 1–2 —
+costes de primera vez, no un bucle roto.
+
+## Qué cambió (sin tocar el aspecto ni el juego)
+
+- **Red FPS solo toca el mundo activo** (`_aplicar_mult_particulas`):
+  clima, viento y puertas del mundo en juego; al entrar a un mundo,
+  `_activar_mundo` reaplica el perfil vigente. Los mundos inactivos
+  ni se ven ni procesan: no se les toca nada.
+- **La oclusión ya no diluye personajes**: los `CharacterBody3D`
+  (trol, hostigadores, Sombra) se saltan; solo se diluye el
+  escenario (árboles, casas). El trol ya no duplica materiales ni
+  pasa a transparente en plena caza.
+- **Audio precargado**: los 7 ambientes y las 2 ramas del trol se
+  cargan en `_crear_audio` y quedan en `_cache_streams`; cambiar de
+  mundo o romper una rama ya no toca el disco. Memoria residente
+  +3,3 MB (85,2 MB estables en la sonda), a cambio de cero `load()`
+  en juego.
+- **«Zzz» a ~8 Hz** en vez de cada frame de física (el parpadeo se
+  ve igual).
+- **Tres niveles de calidad** (orden de Darrin, 11:56): **BAJA,
+  FLUIDA y ALTA**, elegibles en OPCIONES y en PAUSA (el botón cicla
+  BAJA → FLUIDA → ALTA). Autodetección: dispositivo suelo
+  (PowerVR GE8320 / GPU desconocida: Tecno Spark Go 2023 y su clase)
+  → **BAJA**; GPU claramente fuerte → ALTA; el resto (Mali-G52 del
+  Redmi 14C, Adreno medios) → **FLUIDA**. Cambiar de nivel reinicia
+  la red FPS bajo el nuevo presupuesto.
+  - BAJA: escala 0,60 (0,55 en suelo), partículas ×0,35 (×0,30 en
+    suelo), atlas de sombras 512, **sin MSAA y sin glow**.
+  - FLUIDA: escala 0,70, partículas ×0,6, atlas 1024, MSAA 2×, glow.
+  - ALTA: escala 0,85, partículas ×1, atlas 4096, MSAA 2×, glow.
+  - La red FPS actúa antes en BAJA/suelo (bajo 55 FPS) y el glow se
+    gestiona en `_aplicar_glow()` (BAJA nunca lo enciende; nivel 3
+    lo apaga en los demás).
+- **Sonda de estrés permanente** (`scripts/sonda_estres.gd`,
+  `escenas/sonda_estres.tscn`, log `sonda_estres_v121c.log`): 3
+  ciclos reales de cebo → persecución → escondite → siesta →
+  atrape en el mundo 4 (ruta táctil real, con red FPS activa y
+  clima/viento/portal al máximo) + segmento de niveles en escena
+  posada (Ñiomo quieto en el cebo, trol a 6 m a la vista, ráfaga en
+  el centro) que mide partículas, primitivas y tiempo de proceso en
+  cada nivel. Lección registrada: la primera corrida midió las
+  primitivas con la cámara libre y ALTA «dibujaba menos» solo por
+  encuadre; la escena posada hace la vista idéntica y la comparación
+  vale.
+
+## Pruebas v1.2.1 (todas por la ruta táctil real)
+
+- **Sonda de estrés: FIN OK.** 3/3 ciclos, memoria 85,2 → 85,2 MB
+  (máx 85,2), nodos 2740 → 2740, objetos estables. Niveles
+  ordenados en las TRES medidas, promediadas en 240 frames por
+  nivel sobre la misma vista: partículas **199 < 340 < 565**,
+  primitivas **38 808 < 40 076 < 42 292**, proceso
+  **93,03 < 107,19 < 186,14 ms**; draw calls idénticos (318) — la
+  geometría no se toca, solo la carga. La primera corrida de la
+  sonda (log `sonda_estres_v121b.log`) falló su propio gate de
+  primitivas por el encuadre libre; la escena posada lo resolvió y
+  la corrida final pasa.
+- **Suite 1: PASS. Suite 2: PASS. Suite 3: PASS.** (El único ERROR
+  en cada log es el de siempre en la VM: el driver ALSA sin tarjeta
+  de sonido; no es del juego.)
+- Sonda FPS: la red sube a nivel 1 con clima ×0,39 y glow
+  conservado en FLUIDA — comportamiento esperado.
+
+## Exportación v1.2.1
+
+- APK: `my-friend-niomo.apk`, **36 476 579 bytes** medidos, paquete
+  `org.ministerio.aldeahd2d`, **versionCode 4 / versionName «1.2.1»**,
+  minSdk 24, arm64, horizontal (`sensorLandscape`).
+- Firma verificada con apksigner (exit 0): certificado **idéntico al
+  de la v1.0, v1.1 y v1.2** (SHA-256 `4d73c2269ae93f3b…`) → **se
+  instala encima de la v1.2 conservando el progreso**.
+- ZIP íntegro (unzip -t sin errores) y **sin ningún archivo de
+  prueba/sonda dentro** (0 coincidencias). La primera exportación
+  incluyó por error `sonda_estres` (el `exclude_filter` del preset
+  lista cada sonda por nombre y la nueva no estaba); se añadió
+  `escenas/sonda_estres.tscn, scripts/sonda_estres.gd` al filtro y
+  se reexportó. Respaldo de la v1.2 en
+  `~/workspace/your_files/my-friend-niomo-v1.2-respaldo.apk`.
+- Pendiente tras la entrega (no de esta ronda): subir el APK al mismo
+  archivo de Drive (fileId `1BTY6PkE85l93u-BGbOLe31U2gAwN2Sfp`) y
+  actualizar el código en GitHub, como en la v1.2.

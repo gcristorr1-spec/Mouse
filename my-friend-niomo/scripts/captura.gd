@@ -10,12 +10,15 @@ var _hecho := false
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var cfg := {"mundo": 1, "x": 0.0, "z": 6.0, "progreso": -1.0, "luz": 0}
+	var calidad := ""
 	for a in args:
 		if a.begins_with("--"):
 			var par := a.trim_prefix("--").split("=")
 			if par.size() == 2:
 				if par[0] == "salida":
 					_salida = par[1]
+				elif par[0] == "calidad":
+					calidad = par[1]
 				elif cfg.has(par[0]):
 					cfg[par[0]] = par[1].to_float()
 	_juego = load("res://escenas/juego.tscn").instantiate()
@@ -23,6 +26,8 @@ func _ready() -> void:
 	if cfg["progreso"] >= 0.0:
 		_juego.progreso_extra = cfg["progreso"]
 	add_child(_juego)
+	if calidad != "" and _juego.has_method("aplicar_calidad"):
+		_juego.aplicar_calidad(calidad)
 	_juego.fijar_mundo(int(cfg["mundo"]), Vector3(cfg["x"], 0.1, cfg["z"]))
 	if int(cfg["luz"]) == 1:
 		_juego.encender_farol_debug(int(cfg["mundo"]))

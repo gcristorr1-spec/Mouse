@@ -67,7 +67,7 @@ static func construir(c) -> void:
 			c.cilindro(Vector3(px, 0.05, pz), 0.09, 0.9, madera_osc, false)
 
 	# ---- islita al noroeste: montículo de tierra + árbol solitario
-	c.esfera(Vector3(-8, 0.15, -6), 2.3, c.mat("dirt", Color(0.85, 0.75, 0.6)), false, 0.35)
+	c.esfera(Vector3(-8, 0.15, -6), 2.3, c.mat("dirt", Color(0.85, 0.75, 0.6)), true, 0.35)
 	c.arbol(Vector3(-8, 0.55, -6), "frondoso", 1.5)
 	c.roca(Vector3(-9.7, 0.3, -4.9), 0.8)
 	c.roca(Vector3(-6.5, 0.3, -7.2), 0.6)

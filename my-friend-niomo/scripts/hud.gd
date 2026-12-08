@@ -14,6 +14,7 @@ signal salir
 signal seguir_explorando
 signal reiniciar_mision
 signal salir_al_menu
+signal calidad_cambiada(nombre)
 
 const PalancaScript := preload("res://scripts/palanca.gd")
 
@@ -21,6 +22,31 @@ var palanca: Control
 ## Opciones del menú (las lee el juego): sonido y vibración.
 var sonido := true
 var vibracion := true
+## perfiles de calidad (v1.2.1): TRES niveles según el teléfono —
+## BAJA (emergencia fluida para la gama más débil), FLUIDA (la clase
+## Redmi 14C / Mali-G52) y ALTA (gama fuerte). El botón de OPCIONES y
+## de PAUSA cicla BAJA → FLUIDA → ALTA; el juego aplica el cambio al
+## recibir calidad_cambiada y la autodetección fija el arranque.
+const NIVELES_CALIDAD := ["BAJA", "FLUIDA", "ALTA"]
+var calidad := "FLUIDA"
+var _btns_calidad: Array = []
+
+func refrescar_calidad() -> void:
+	for bb in _btns_calidad:
+		(bb as Button).text = "Calidad: " + calidad
+
+func _boton_calidad() -> Button:
+	var b := Button.new()
+	b.text = "Calidad: " + calidad
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 24)
+	b.pressed.connect(func() -> void:
+		var i := NIVELES_CALIDAD.find(calidad)
+		calidad = NIVELES_CALIDAD[(i + 1) % NIVELES_CALIDAD.size()]
+		refrescar_calidad()
+		calidad_cambiada.emit(calidad))
+	_btns_calidad.append(b)
+	return b
 ## Botón CORRER mantenido pulsado (lo lee el juego cada frame).
 var corriendo := false
 ## Botones de acción de un toque (los consume el juego y los limpia).
@@ -427,6 +453,7 @@ func _crear_paneles_menu() -> void:
 	chk_vib.add_theme_font_size_override("font_size", 24)
 	chk_vib.toggled.connect(func(on: bool) -> void: vibracion = on)
 	caja_o.add_child(chk_vib)
+	caja_o.add_child(_boton_calidad())
 	var cerrar_o := Button.new()
 	cerrar_o.text = "CERRAR"
 	cerrar_o.focus_mode = Control.FOCUS_NONE
@@ -586,6 +613,7 @@ func _crear_pausa() -> void:
 	chk_vib.add_theme_font_size_override("font_size", 24)
 	chk_vib.toggled.connect(func(on: bool) -> void: vibracion = on)
 	caja_p.add_child(chk_vib)
+	caja_p.add_child(_boton_calidad())
 	var btn_menu := Button.new()
 	btn_menu.text = "SALIR AL MENÚ"
 	btn_menu.custom_minimum_size = Vector2(300, 60)
