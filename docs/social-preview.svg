@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<rect width="1280" height="640" fill="#0a0a0f"/>
+<circle cx="640" cy="300" r="190" fill="none" stroke="#ff2233" stroke-width="26"/>
+<circle cx="640" cy="300" r="190" fill="none" stroke="#ff8899" stroke-width="6" opacity="0.7"/>
+<text x="640" y="345" font-family="Arial Black,Arial" font-size="120" fill="#ffffff" text-anchor="middle">VAGÓN 0</text>
+<text x="640" y="560" font-family="Arial" font-size="44" fill="#ffcc66" text-anchor="middle">Godot horror for low-end Android · FOBIA inside</text>
+</svg>
